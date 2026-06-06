@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Chromascope – Smart Color Picker & Palette Generator</title>
+    <meta
+      name="description"
+      content="Pick, copy, and explore colors from any webpage with a single click. Lightweight color picker for designers & developers."
+    />
+    <!-- Google Fonts + modern system font fallback -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome 6 (free) for crisp icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Outfit",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          sans-serif;
+        background: #fafafc;
+        color: #1c1e24;
+        line-height: 1.5;
+        scroll-behavior: smooth;
+      }
+
+      /* modern glassmorphism / gradients */
+      .bg-glow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -2;
+        background:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(139, 92, 246, 0.08),
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at 85% 70%,
+            rgba(6, 182, 212, 0.06),
+            transparent 70%
+          );
+      }
+
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      /* header / nav */
+      .navbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 0;
+        gap: 1.5rem;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1.7rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #5b21b6, #0f766e);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+
+      .logo i {
+        background: none;
+        -webkit-background-clip: unset;
+        background-clip: unset;
+        color: #5b21b6;
+        font-size: 2rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.2rem;
+        align-items: center;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        font-weight: 500;
+        color: #2d3a4b;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: #5b21b6;
+      }
+
+      .btn-outline {
+        border: 1.5px solid #e2e8f0;
+        background: white;
+        padding: 0.5rem 1.2rem;
+        border-radius: 60px;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      .btn-outline:hover {
+        border-color: #5b21b6;
+        background: #faf5ff;
+      }
+
+      /* buttons */
+      .btn-primary {
+        background: linear-gradient(105deg, #5b21b6, #8b5cf6);
+        border: none;
+        color: white;
+        padding: 0.85rem 2rem;
+        border-radius: 60px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        box-shadow: 0 6px 14px rgba(91, 33, 182, 0.25);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 20px rgba(91, 33, 182, 0.3);
+      }
+
+      .btn-secondary {
+        background: white;
+        border: 1px solid #cbd5e1;
+        padding: 0.75rem 1.8rem;
+        border-radius: 60px;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      .btn-secondary:hover {
+        border-color: #5b21b6;
+        background: #f8fafc;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 4rem 0 5rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 3rem;
+      }
+
+      .hero-content {
+        flex: 1.2;
+      }
+
+      .hero-badge {
+        background: #ede9fe;
+        color: #5b21b6;
+        padding: 0.25rem 1rem;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-block;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(to right, #1e1b2e, #2d3e50);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        color: #475569;
+        max-width: 90%;
+        margin-bottom: 2rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .hero-visual {
+        flex: 0.9;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(2px);
+        border-radius: 2.5rem;
+        padding: 1rem;
+        box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+      }
+
+      .color-demo {
+        background: #1e293b;
+        border-radius: 1.5rem;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .demo-palette {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .demo-swatch {
+        width: 70px;
+        height: 70px;
+        border-radius: 18px;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.1s ease;
+      }
+
+      .code-row {
+        background: #0f172a;
+        padding: 0.8rem;
+        border-radius: 1rem;
+        color: #cbd5e6;
+        font-family: monospace;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* feature grid */
+      .section-title {
+        text-align: center;
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        letter-spacing: -0.01em;
+      }
+
+      .section-sub {
+        text-align: center;
+        color: #5b677b;
+        max-width: 680px;
+        margin: 0 auto 3rem;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0 4rem;
+      }
+
+      .feature-card {
+        background: white;
+        border-radius: 1.8rem;
+        padding: 1.8rem;
+        transition: all 0.25s;
+        box-shadow:
+          0 8px 20px rgba(0, 0, 0, 0.02),
+          0 2px 6px rgba(0, 0, 0, 0.05);
+        border: 1px solid #edf2f7;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-6px);
+        border-color: #c7d2fe;
+        box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+      }
+
+      .feature-icon {
+        font-size: 2.3rem;
+        background: linear-gradient(135deg, #8b5cf6, #14b8a6);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 1.2rem;
+      }
+
+      .feature-card h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.6rem;
+      }
+
+      .badge-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .badge {
+        background: #f1f5f9;
+        padding: 0.2rem 0.8rem;
+        border-radius: 40px;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .perfect-for {
+        background: #ffffffdd;
+        backdrop-filter: blur(4px);
+        border-radius: 2rem;
+        padding: 2.5rem;
+        margin: 3rem 0;
+        border: 1px solid #eef2ff;
+      }
+
+      .pill-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        justify-content: center;
+        margin-top: 1.5rem;
+      }
+
+      .pill {
+        background: #f1f4f9;
+        padding: 0.5rem 1.2rem;
+        border-radius: 40px;
+        font-weight: 500;
+      }
+
+      footer {
+        border-top: 1px solid #e2e8f0;
+        margin-top: 5rem;
+        padding: 2rem 0 2.5rem;
+        text-align: center;
+        color: #64748b;
+      }
+
+      /* privacy page additional */
+      .privacy-card {
+        background: white;
+        border-radius: 2rem;
+        padding: 2.5rem;
+        margin: 2rem 0 3rem;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .privacy-card h2 {
+        margin-top: 1.8rem;
+        font-size: 1.6rem;
+      }
+
+      .privacy-card p,
+      .privacy-card li {
+        color: #334155;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 0 1.5rem;
+        }
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .hero p {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-glow"></div>
+
+    <!-- ==================== LANDING PAGE (index.html) ==================== -->
+    <main id="landing-page">
+      <div class="container">
+        <nav class="navbar">
+          <div class="logo">
+            <i class="fas fa-eye-dropper"></i>
+            <span>Chromascope</span>
+          </div>
+          <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#why">Why Chromascope</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="#" class="btn-outline" id="nav-demo-btn"
+              ><i class="fas fa-magic"></i> Try demo</a
+            >
+          </div>
+        </nav>
+
+        <section class="hero">
+          <div class="hero-content">
+            <div class="hero-badge">
+              ✨ Chrome Extension · Smart Color Picker
+            </div>
+            <h1>Pick, copy & explore colors from any webpage — instantly</h1>
+            <p>
+              Chromascope is a lightweight but powerful color picker for
+              developers, designers, and creators. Capture any pixel, generate
+              harmonies, and speed up your workflow.
+            </p>
+            <div class="hero-actions">
+              <button class="btn-primary" id="hero-cta">
+                <i class="fab fa-chrome"></i> Add to Chrome — Free
+              </button>
+              <button class="btn-secondary" id="learn-more-btn">
+                <i class="fas fa-chevron-circle-down"></i> See features
+              </button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="color-demo">
+              <div class="demo-palette" id="demoPalette">
+                <div class="demo-swatch" style="background: #5b21b6"></div>
+                <div class="demo-swatch" style="background: #0f766e"></div>
+                <div class="demo-swatch" style="background: #f59e0b"></div>
+                <div class="demo-swatch" style="background: #dc2626"></div>
+              </div>
+              <div class="code-row">
+                <span id="demoHexValue">#5B21B6</span>
+                <i
+                  class="fas fa-copy"
+                  style="cursor: pointer; opacity: 0.7"
+                  id="copyDemoHex"
+                ></i>
+              </div>
+              <div class="code-row">
+                <span>RGB(91, 33, 182)</span>
+                <i
+                  class="fas fa-copy"
+                  style="cursor: pointer; opacity: 0.7"
+                  id="copyDemoRgb"
+                ></i>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="features"></div>
+        <h2 class="section-title">✨ Powerful features, zero distraction</h2>
+        <p class="section-sub">
+          Everything you need to pick, manage, and create color palettes inside
+          your browser.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-mouse-pointer"></i></div>
+            <h3>Pick Colors Anywhere</h3>
+            <p>
+              Eyedropper that grabs colors from images, gradients, or any web
+              element with surgical precision.
+            </p>
+            <div class="badge-list">
+              <span class="badge">Any tab</span
+              ><span class="badge">Zoom precision</span>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-keyboard"></i></div>
+            <h3>Custom Shortcuts</h3>
+            <p>
+              Assign hotkeys for instant color pick, copy active color, and
+              speed up repetitive tasks.
+            </p>
+            <div class="badge-list">
+              <span class="badge">Configurable</span
+              ><span class="badge">Boost workflow</span>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-copy"></i></div>
+            <h3>One-Click Copy</h3>
+            <p>
+              Copy HEX, RGB, or HSL values. No extra clicks, no friction — just
+              copy & paste.
+            </p>
+            <div class="badge-list">
+              <span class="badge">HEX</span><span class="badge">RGB</span
+              ><span class="badge">HSL</span>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-palette"></i></div>
+            <h3>Color Variations</h3>
+            <p>
+              Generate shades, tints, harmonies, and curated palettes based on
+              your picked color.
+            </p>
+            <div class="badge-list">
+              <span class="badge">Analogous</span
+              ><span class="badge">Complementary</span>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-history"></i></div>
+            <h3>Recent Color History</h3>
+            <p>
+              Never lose a picked color — autosaved history lets you revisit any
+              previous selection.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+            <h3>Fast & Lightweight</h3>
+            <p>
+              Built with performance in mind, minimal memory footprint, clean UI
+              that stays out of your way.
+            </p>
+          </div>
+        </div>
+
+        <div id="why"></div>
+        <div class="perfect-for">
+          <h2 class="section-title" style="text-align: left; font-size: 1.8rem">
+            🚀 Why choose Chromascope?
+          </h2>
+          <p style="margin-top: 0.5rem">
+            Unlike basic color pickers, Chromascope helps you capture, explore
+            shades, and build consistent brand designs — all from your browser.
+            Privacy first, all processing happens locally.
+          </p>
+          <div class="pill-group">
+            <span class="pill">Web Developers</span
+            ><span class="pill">UI/UX Designers</span
+            ><span class="pill">Graphic Designers</span>
+            <span class="pill">Digital Marketers</span
+            ><span class="pill">Content creators</span
+            ><span class="pill">Students & learners</span>
+          </div>
+        </div>
+
+        <div
+          style="
+            background: linear-gradient(120deg, #f0f9ff, #faf5ff);
+            border-radius: 2rem;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+          "
+        >
+          <i
+            class="fas fa-shield-alt"
+            style="font-size: 2rem; color: #2dd4bf"
+          ></i>
+          <h3 style="margin: 0.5rem 0">
+            🔒 Privacy First. Zero data collection.
+          </h3>
+          <p>
+            No tracking, no external analytics. All color picking & processing
+            happens locally in your browser. Your colors stay yours.
+          </p>
+          <a
+            href="privacy.html"
+            style="margin-top: 1rem; display: inline-block; font-weight: 500"
+            >Read full privacy →</a
+          >
+        </div>
+      </div>
+
+      <footer>
+        <div class="container">
+          <div
+            class="logo"
+            style="justify-content: center; margin-bottom: 1rem"
+          >
+            <i class="fas fa-eye-dropper"></i> Chromascope
+          </div>
+          <p>
+            Smart Color Picker & Palette Generator — available for Chrome &
+            Chromium browsers
+          </p>
+          <p style="margin-top: 1rem; font-size: 0.85rem">
+            © 2025 Chromascope. Designed for creators.
+          </p>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      // Interactive demo: dynamic color from random? + copy demo actions
+      const swatches = document.querySelectorAll(".demo-swatch");
+      const demoHexSpan = document.getElementById("demoHexValue");
+      const copyDemoHexBtn = document.getElementById("copyDemoHex");
+      const copyDemoRgbBtn = document.getElementById("copyDemoRgb");
+      let currentDemoColor = "#5B21B6";
+
+      function updateDemoFromColor(colorHex) {
+        currentDemoColor = colorHex;
+        demoHexSpan.innerText = colorHex.toUpperCase();
+        const rgb = hexToRgb(colorHex);
+        const rgbText = `RGB(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+        const rgbRowSpan = document.querySelector(
+          ".code-row:nth-child(3) span",
+        );
+        if (rgbRowSpan) rgbRowSpan.innerText = rgbText;
+      }
+
+      function hexToRgb(hex) {
+        let h = hex.slice(1);
+        if (h.length === 3)
+          h = h
+            .split("")
+            .map((c) => c + c)
+            .join("");
+        const bigint = parseInt(h, 16);
+        return {
+          r: (bigint >> 16) & 255,
+          g: (bigint >> 8) & 255,
+          b: bigint & 255,
+        };
+      }
+
+      function getRgbString(hex) {
+        const rgb = hexToRgb(hex);
+        return `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+      }
+
+      // attach copy events for demo
+      if (copyDemoHexBtn) {
+        copyDemoHexBtn.addEventListener("click", () => {
+          navigator.clipboard.writeText(currentDemoColor);
+          showToast("Copied HEX: " + currentDemoColor);
+        });
+      }
+      if (copyDemoRgbBtn) {
+        copyDemoRgbBtn.addEventListener("click", () => {
+          const rgbStr = getRgbString(currentDemoColor);
+          navigator.clipboard.writeText(rgbStr);
+          showToast("Copied " + rgbStr);
+        });
+      }
+
+      // click on swatches to change demo color
+      if (swatches.length) {
+        swatches.forEach((sw) => {
+          sw.addEventListener("click", () => {
+            const bgColor = window.getComputedStyle(sw).backgroundColor;
+            const hex = rgbToHex(bgColor);
+            if (hex) updateDemoFromColor(hex);
+            else if (sw.style.background)
+              updateDemoFromColor(rgbStringToHex(sw.style.background));
+          });
+        });
+      }
+
+      function rgbToHex(rgbStr) {
+        const match = rgbStr.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
+        if (match) {
+          const r = parseInt(match[1]),
+            g = parseInt(match[2]),
+            b = parseInt(match[3]);
+          return (
+            "#" +
+            ((1 << 24) + (r << 16) + (g << 8) + b)
+              .toString(16)
+              .slice(1)
+              .toUpperCase()
+          );
+        }
+        return null;
+      }
+      function rgbStringToHex(bgVal) {
+        // fallback for inline style simple
+        return "#5B21B6";
+      }
+
+      function showToast(msg) {
+        let toast = document.createElement("div");
+        toast.innerText = msg;
+        toast.style.position = "fixed";
+        toast.style.bottom = "20px";
+        toast.style.left = "50%";
+        toast.style.transform = "translateX(-50%)";
+        toast.style.backgroundColor = "#1e293b";
+        toast.style.color = "white";
+        toast.style.padding = "10px 20px";
+        toast.style.borderRadius = "40px";
+        toast.style.fontSize = "0.9rem";
+        toast.style.zIndex = "9999";
+        toast.style.fontWeight = "500";
+        toast.style.backdropFilter = "blur(8px)";
+        toast.style.boxShadow = "0 8px 20px rgba(0,0,0,0.2)";
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+      }
+
+      // CTA buttons simulate extension store (demo)
+      const heroCta = document.getElementById("hero-cta");
+      const navDemo = document.getElementById("nav-demo-btn");
+      const learnBtn = document.getElementById("learn-more-btn");
+      if (heroCta)
+        heroCta.addEventListener("click", () => {
+          showToast(
+            "🚀 Extension link (demo) — Chromascope is available on Chrome Web Store (simulated)",
+          );
+        });
+      if (navDemo)
+        navDemo.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast(
+            "🎨 Open Chromascope picker demo — right click to inspect extension UI (concept)",
+          );
+        });
+      if (learnBtn)
+        learnBtn.addEventListener("click", () => {
+          document
+            .getElementById("features")
+            ?.scrollIntoView({ behavior: "smooth" });
+        });
+
+      // additional dynamic color for first swatch toggle? just nice interactive vibe: random harmony click on visual maybe
+      const demoContainer = document.querySelector(".hero-visual");
+      if (demoContainer) {
+        demoContainer.addEventListener("dblclick", () => {
+          const randomColor =
+            "#" +
+            Math.floor(Math.random() * 16777215)
+              .toString(16)
+              .padStart(6, "0");
+          updateDemoFromColor(randomColor);
+          const firstSwatch = document.querySelector(".demo-swatch");
+          if (firstSwatch) firstSwatch.style.backgroundColor = randomColor;
+          showToast("✨ Random color generated: " + randomColor);
+        });
+      }
+      // set initial RGB row text
+      (function initDemo() {
+        const initHex = "#5B21B6";
+        updateDemoFromColor(initHex);
+        const rgbRowSpan = document.querySelector(
+          ".code-row:nth-child(3) span",
+        );
+        if (rgbRowSpan) rgbRowSpan.innerText = "RGB(91, 33, 182)";
+      })();
+    </script>
+  </body>
+</html>

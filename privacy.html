@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chromascope – Privacy Policy</title>
+    <!-- Correct Google Fonts link for Outfit — use href, not @import inside href -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        /* Outfit is now properly loaded and will apply */
+        font-family: "Outfit", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 300; /* Slightly increased from 200 for better readability */
+        font-style: normal;
+        background: #f8fafc;
+        color: #0f172a;
+        line-height: 1.6;
+      }
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+      }
+      .privacy-card {
+        background: white;
+        border-radius: 2rem;
+        padding: 2.5rem;
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+        border: 1px solid #eef2ff;
+      }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        color: #4f46e5;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+      }
+      .back-link:hover {
+        color: #5b21b6;
+      }
+      h1 {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #5b21b6, #0f766e);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        font-weight: 700;
+      }
+      h2 {
+        margin: 1.8rem 0 0.8rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #0f172a;
+      }
+      p,
+      li {
+        color: #334155;
+        margin-bottom: 0.8rem;
+        font-weight: 300;
+      }
+      hr {
+        margin: 1.5rem 0;
+        border-color: #e9eef3;
+      }
+      footer {
+        text-align: center;
+        margin-top: 3rem;
+        color: #5b6e8c;
+        font-weight: 300;
+      }
+      /* Small responsive touch */
+      @media (max-width: 640px) {
+        .privacy-card {
+          padding: 1.5rem;
+        }
+        h1 {
+          font-size: 1.8rem;
+        }
+        h2 {
+          font-size: 1.3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="index.html" class="back-link"
+        ><i class="fas fa-arrow-left"></i> Back to Chromascope</a
+      >
+      <div class="privacy-card">
+        <h1><i class="fas fa-shield-alt"></i> Privacy Policy</h1>
+        <p><strong>Last updated:</strong> March 2025</p>
+        <p>
+          Chromascope (“the Extension”) is committed to protecting your privacy.
+          This policy explains what data the Extension collects, uses, and
+          shares — and more importantly, what it does NOT collect.
+        </p>
+
+        <h2>🔒 No Data Collection</h2>
+        <p>
+          Chromascope does
+          <strong
+            >not collect, store, or transmit any personal information</strong
+          >. All color picking, palette generation, and history storage happen
+          locally within your browser using your device’s resources. No
+          analytics, no telemetry, no tracking pixels.
+        </p>
+
+        <h2>📁 Local Storage</h2>
+        <p>
+          The Extension uses your browser’s local storage to remember your
+          recent color history and optional preferences (like keyboard
+          shortcuts). This data never leaves your device and can be cleared at
+          any time via browser settings or the extension’s reset option.
+        </p>
+
+        <h2>🌐 Permissions Justification</h2>
+        <p>
+          Chromascope requires the “activeTab” and “scripting” permissions to
+          read colors from the current webpage when you activate the eyedropper.
+          The extension does NOT access or modify your browsing data outside the
+          color selection action. No remote code is executed.
+        </p>
+
+        <h2>🔄 Third-Party Services</h2>
+        <p>
+          We do not integrate any third-party analytics, ads, or external APIs
+          that would receive your data. The extension works entirely offline
+          once installed.
+        </p>
+
+        <h2>👶 Children’s Privacy</h2>
+        <p>
+          Chromascope does not knowingly collect data from anyone, including
+          children under 13. Since we collect nothing, there is no risk.
+        </p>
+
+        <h2>✉️ Contact</h2>
+        <p>
+          If you have any privacy-related questions, feel free to reach out:
+          <strong>barkatullah.zx@gmail.com</strong>
+        </p>
+        <hr />
+        <p>
+          <i class="fas fa-check-circle" style="color: #10b981"></i> By using
+          Chromascope, you acknowledge that no personal information is
+          collected. Your colors remain yours.
+        </p>
+      </div>
+      <footer>© Chromascope – Smart Color Picker. Transparency first.</footer>
+    </div>
+  </body>
+</html>

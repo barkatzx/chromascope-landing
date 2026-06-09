@@ -11,632 +11,1352 @@
       name="description"
       content="Pick, copy, and explore colors from any webpage with a single click. Lightweight color picker for designers & developers."
     />
-    <!-- Google Fonts + modern system font fallback -->
+    <meta name="theme-color" content="#0f0f12" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
-    />
-    <!-- Font Awesome 6 (free) for crisp icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
     />
     <style>
-      * {
+      :root {
+        --bg: #fafafa;
+        --bg-elevated: #ffffff;
+        --bg-dark: #0f0f12;
+        --bg-dark-elevated: #18181b;
+        --border: #e4e4e7;
+        --border-subtle: #f4f4f5;
+        --text: #09090b;
+        --text-secondary: #52525b;
+        --text-muted: #71717a;
+        --text-on-dark: #fafafa;
+        --text-on-dark-muted: #a1a1aa;
+        --accent: #7c3aed;
+        --accent-hover: #6d28d9;
+        --accent-soft: #ede9fe;
+        --accent-glow: rgba(124, 58, 237, 0.15);
+        --teal: #0d9488;
+        --teal-soft: #ccfbf1;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-xl: 24px;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+        --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.08);
+        --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.12);
+        --container: 1120px;
+        --nav-height: 72px;
+        --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
 
-      body {
-        font-family:
-          "Outfit",
-          system-ui,
-          -apple-system,
-          "Segoe UI",
-          Roboto,
-          Helvetica,
-          sans-serif;
-        background: #fafafc;
-        color: #1c1e24;
-        line-height: 1.5;
+      html {
         scroll-behavior: smooth;
       }
 
-      /* modern glassmorphism / gradients */
-      .bg-glow {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: -2;
-        background:
-          radial-gradient(
-            circle at 20% 30%,
-            rgba(139, 92, 246, 0.08),
-            transparent 60%
-          ),
-          radial-gradient(
-            circle at 85% 70%,
-            rgba(6, 182, 212, 0.06),
-            transparent 70%
-          );
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: -100%;
+        left: 1rem;
+        z-index: 10000;
+        padding: 0.75rem 1rem;
+        background: var(--accent);
+        color: white;
+        border-radius: var(--radius-sm);
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .skip-link:focus {
+        top: 1rem;
       }
 
       .container {
-        max-width: 1280px;
+        max-width: var(--container);
         margin: 0 auto;
-        padding: 0 2rem;
+        padding: 0 1.5rem;
       }
 
-      /* header / nav */
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        height: var(--nav-height);
+        border-bottom: 1px solid transparent;
+        transition:
+          border-color var(--transition),
+          background var(--transition),
+          backdrop-filter var(--transition);
+      }
+
+      .site-header.is-scrolled {
+        background: rgba(250, 250, 250, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom-color: var(--border);
+      }
+
       .navbar {
         display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
         align-items: center;
-        padding: 1.5rem 0;
+        justify-content: space-between;
+        height: var(--nav-height);
         gap: 1.5rem;
       }
 
       .logo {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 0.75rem;
-        font-size: 1.7rem;
+        gap: 0.625rem;
+        font-size: 1.125rem;
         font-weight: 700;
-        letter-spacing: -0.02em;
-        background: linear-gradient(135deg, #5b21b6, #0f766e);
-        background-clip: text;
-        -webkit-background-clip: text;
-        color: transparent;
+        letter-spacing: -0.025em;
+        color: var(--text);
+        text-decoration: none;
       }
 
-      .logo i {
-        background: none;
-        -webkit-background-clip: unset;
-        background-clip: unset;
-        color: #5b21b6;
-        font-size: 2rem;
+      .logo-mark {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: var(--radius-sm);
+        background: linear-gradient(135deg, var(--accent), var(--teal));
+        color: white;
+        flex-shrink: 0;
+      }
+
+      .logo-mark svg {
+        width: 18px;
+        height: 18px;
       }
 
       .nav-links {
         display: flex;
-        gap: 2.2rem;
         align-items: center;
+        gap: 2rem;
       }
 
-      .nav-links a {
+      .nav-links a:not(.btn) {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-secondary);
         text-decoration: none;
-        font-weight: 500;
-        color: #2d3a4b;
-        transition: color 0.2s;
+        transition: color var(--transition);
       }
 
-      .nav-links a:hover {
-        color: #5b21b6;
+      .nav-links a:not(.btn):hover,
+      .nav-links a:not(.btn):focus-visible {
+        color: var(--text);
       }
 
-      .btn-outline {
-        border: 1.5px solid #e2e8f0;
-        background: white;
-        padding: 0.5rem 1.2rem;
-        border-radius: 60px;
-        font-weight: 500;
-        transition: all 0.2s;
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
       }
 
-      .btn-outline:hover {
-        border-color: #5b21b6;
-        background: #faf5ff;
-      }
-
-      /* buttons */
-      .btn-primary {
-        background: linear-gradient(105deg, #5b21b6, #8b5cf6);
-        border: none;
-        color: white;
-        padding: 0.85rem 2rem;
-        border-radius: 60px;
-        font-weight: 600;
-        font-size: 1rem;
+      .menu-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--bg-elevated);
+        color: var(--text);
         cursor: pointer;
-        transition:
-          transform 0.2s,
-          box-shadow 0.2s;
-        box-shadow: 0 6px 14px rgba(91, 33, 182, 0.25);
+      }
+
+      .menu-toggle svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* Buttons */
+      .btn {
         display: inline-flex;
         align-items: center;
-        gap: 0.6rem;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1.125rem;
+        border-radius: var(--radius-sm);
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.4;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        transition:
+          background var(--transition),
+          color var(--transition),
+          border-color var(--transition),
+          box-shadow var(--transition),
+          transform var(--transition);
+      }
+
+      .btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .btn-primary {
+        background: var(--text);
+        color: var(--text-on-dark);
+        box-shadow: var(--shadow-sm);
       }
 
       .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 20px rgba(91, 33, 182, 0.3);
+        background: #27272a;
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
       }
 
       .btn-secondary {
-        background: white;
-        border: 1px solid #cbd5e1;
-        padding: 0.75rem 1.8rem;
-        border-radius: 60px;
-        font-weight: 500;
-        transition: all 0.2s;
+        background: var(--bg-elevated);
+        color: var(--text);
+        border: 1px solid var(--border);
       }
 
       .btn-secondary:hover {
-        border-color: #5b21b6;
-        background: #f8fafc;
+        background: var(--border-subtle);
+        border-color: #d4d4d8;
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid transparent;
+      }
+
+      .btn-ghost:hover {
+        color: var(--text);
+        background: var(--border-subtle);
+      }
+
+      .btn-lg {
+        padding: 0.75rem 1.375rem;
+        font-size: 0.9375rem;
+      }
+
+      .btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
       }
 
       /* Hero */
       .hero {
+        position: relative;
         padding: 4rem 0 5rem;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 3rem;
+        overflow: hidden;
       }
 
-      .hero-content {
-        flex: 1.2;
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          circle at 1px 1px,
+          #d4d4d8 1px,
+          transparent 0
+        );
+        background-size: 24px 24px;
+        mask-image: linear-gradient(to bottom, black 40%, transparent);
+        -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent);
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
       }
 
       .hero-badge {
-        background: #ede9fe;
-        color: #5b21b6;
-        padding: 0.25rem 1rem;
-        border-radius: 40px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        display: inline-block;
-        margin-bottom: 1.5rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.375rem 0.75rem;
+        margin-bottom: 1.25rem;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .hero-badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--teal);
+        box-shadow: 0 0 0 3px var(--teal-soft);
       }
 
       .hero h1 {
-        font-size: 3.5rem;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        line-height: 1.2;
-        margin-bottom: 1.5rem;
-        background: linear-gradient(to right, #1e1b2e, #2d3e50);
+        font-size: clamp(2.25rem, 4vw, 3.25rem);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+        margin-bottom: 1.25rem;
+        color: var(--text);
+      }
+
+      .hero h1 .highlight {
+        background: linear-gradient(135deg, var(--accent), var(--teal));
         background-clip: text;
         -webkit-background-clip: text;
         color: transparent;
       }
 
-      .hero p {
-        font-size: 1.2rem;
-        color: #475569;
-        max-width: 90%;
+      .hero-lead {
+        font-size: 1.125rem;
+        color: var(--text-secondary);
+        max-width: 32rem;
         margin-bottom: 2rem;
+        line-height: 1.7;
       }
 
       .hero-actions {
         display: flex;
-        gap: 1rem;
         flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 2.5rem;
       }
 
+      .hero-trust {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--text-muted);
+      }
+
+      .trust-item svg {
+        width: 16px;
+        height: 16px;
+        color: var(--teal);
+      }
+
+      /* Demo panel */
       .hero-visual {
-        flex: 0.9;
-        background: rgba(255, 255, 255, 0.7);
-        backdrop-filter: blur(2px);
-        border-radius: 2.5rem;
-        padding: 1rem;
-        box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.6);
+        position: relative;
+      }
+
+      .browser-frame {
+        background: var(--bg-dark);
+        border-radius: var(--radius-xl);
+        padding: 0.75rem;
+        box-shadow: var(--shadow-xl);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .browser-chrome {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .browser-dots {
+        display: flex;
+        gap: 6px;
+      }
+
+      .browser-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .browser-dots span:first-child {
+        background: #ef4444;
+      }
+
+      .browser-dots span:nth-child(2) {
+        background: #eab308;
+      }
+
+      .browser-dots span:nth-child(3) {
+        background: #22c55e;
+      }
+
+      .browser-url {
+        flex: 1;
+        margin-left: 0.5rem;
+        padding: 0.375rem 0.75rem;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: var(--radius-sm);
+        font-size: 0.75rem;
+        color: var(--text-on-dark-muted);
+        font-family: ui-monospace, monospace;
       }
 
       .color-demo {
-        background: #1e293b;
-        border-radius: 1.5rem;
-        padding: 1.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
+        background: var(--bg-dark-elevated);
+        border-radius: var(--radius-lg);
+        padding: 1.25rem;
+        border: 1px solid rgba(255, 255, 255, 0.06);
       }
 
-      .demo-palette {
+      .demo-header {
         display: flex;
-        gap: 0.8rem;
-        flex-wrap: wrap;
-      }
-
-      .demo-swatch {
-        width: 70px;
-        height: 70px;
-        border-radius: 18px;
-        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-        transition: transform 0.1s ease;
-      }
-
-      .code-row {
-        background: #0f172a;
-        padding: 0.8rem;
-        border-radius: 1rem;
-        color: #cbd5e6;
-        font-family: monospace;
-        display: flex;
-        justify-content: space-between;
         align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
       }
 
-      /* feature grid */
-      .section-title {
-        text-align: center;
-        font-size: 2.2rem;
-        font-weight: 700;
-        margin-bottom: 1rem;
+      .demo-title {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--text-on-dark);
         letter-spacing: -0.01em;
       }
 
-      .section-sub {
-        text-align: center;
-        color: #5b677b;
-        max-width: 680px;
-        margin: 0 auto 3rem;
+      .demo-hint {
+        font-size: 0.6875rem;
+        color: var(--text-on-dark-muted);
       }
 
+      .demo-palette {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.625rem;
+        margin-bottom: 1rem;
+      }
+
+      .demo-swatch {
+        aspect-ratio: 1;
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition:
+          transform var(--transition),
+          border-color var(--transition),
+          box-shadow var(--transition);
+      }
+
+      .demo-swatch:hover {
+        transform: scale(1.05);
+      }
+
+      .demo-swatch.is-active {
+        border-color: rgba(255, 255, 255, 0.5);
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.4);
+      }
+
+      .code-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .code-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.625rem 0.875rem;
+        background: rgba(0, 0, 0, 0.35);
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .code-label {
+        font-size: 0.625rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-on-dark-muted);
+        min-width: 2rem;
+      }
+
+      .code-value {
+        flex: 1;
+        font-family: ui-monospace, "SF Mono", monospace;
+        font-size: 0.8125rem;
+        color: #e4e4e7;
+      }
+
+      .copy-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text-on-dark-muted);
+        cursor: pointer;
+        transition:
+          background var(--transition),
+          color var(--transition);
+      }
+
+      .copy-btn:hover {
+        background: rgba(255, 255, 255, 0.14);
+        color: var(--text-on-dark);
+      }
+
+      .copy-btn svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      /* Sections */
+      .section {
+        padding: 5rem 0;
+      }
+
+      .section-header {
+        text-align: center;
+        max-width: 36rem;
+        margin: 0 auto 3.5rem;
+      }
+
+      .section-label {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+        margin-bottom: 0.75rem;
+      }
+
+      .section-title {
+        font-size: clamp(1.75rem, 3vw, 2.25rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+        margin-bottom: 0.875rem;
+        color: var(--text);
+      }
+
+      .section-sub {
+        font-size: 1.0625rem;
+        color: var(--text-secondary);
+        line-height: 1.7;
+      }
+
+      /* Features */
       .features-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 2rem;
-        margin: 3rem 0 4rem;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
       }
 
       .feature-card {
-        background: white;
-        border-radius: 1.8rem;
-        padding: 1.8rem;
-        transition: all 0.25s;
-        box-shadow:
-          0 8px 20px rgba(0, 0, 0, 0.02),
-          0 2px 6px rgba(0, 0, 0, 0.05);
-        border: 1px solid #edf2f7;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        transition:
+          border-color var(--transition),
+          box-shadow var(--transition),
+          transform var(--transition);
       }
 
       .feature-card:hover {
-        transform: translateY(-6px);
-        border-color: #c7d2fe;
-        box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+        border-color: #d4d4d8;
+        box-shadow: var(--shadow-md);
+        transform: translateY(-2px);
       }
 
       .feature-icon {
-        font-size: 2.3rem;
-        background: linear-gradient(135deg, #8b5cf6, #14b8a6);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-bottom: 1rem;
+        border-radius: var(--radius-sm);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .feature-icon svg {
+        width: 20px;
+        height: 20px;
       }
 
       .feature-card h3 {
-        font-size: 1.4rem;
-        margin-bottom: 0.6rem;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        margin-bottom: 0.5rem;
+        color: var(--text);
+      }
+
+      .feature-card p {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 1rem;
       }
 
       .badge-list {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-top: 1rem;
+        gap: 0.375rem;
       }
 
       .badge {
-        background: #f1f5f9;
-        padding: 0.2rem 0.8rem;
-        border-radius: 40px;
-        font-size: 0.75rem;
+        padding: 0.1875rem 0.625rem;
+        background: var(--border-subtle);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        font-size: 0.6875rem;
         font-weight: 500;
+        color: var(--text-muted);
       }
 
-      .perfect-for {
-        background: #ffffffdd;
-        backdrop-filter: blur(4px);
-        border-radius: 2rem;
-        padding: 2.5rem;
-        margin: 3rem 0;
-        border: 1px solid #eef2ff;
+      /* How it works */
+      .steps-section {
+        background: var(--bg-elevated);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+
+      .step {
+        text-align: center;
+        padding: 0 1rem;
+      }
+
+      .step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-bottom: 1.25rem;
+        border-radius: 50%;
+        background: var(--text);
+        color: var(--text-on-dark);
+        font-size: 0.875rem;
+        font-weight: 700;
+      }
+
+      .step h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.01em;
+      }
+
+      .step p {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      /* Audience */
+      .audience-card {
+        background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a2e 100%);
+        border-radius: var(--radius-xl);
+        padding: 3rem;
+        color: var(--text-on-dark);
+      }
+
+      .audience-card .section-header {
+        text-align: left;
+        margin: 0 0 2rem;
+        max-width: 40rem;
+      }
+
+      .audience-card .section-label {
+        color: #a78bfa;
+      }
+
+      .audience-card .section-title {
+        color: var(--text-on-dark);
+      }
+
+      .audience-card .section-sub {
+        color: var(--text-on-dark-muted);
       }
 
       .pill-group {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.8rem;
-        justify-content: center;
-        margin-top: 1.5rem;
+        gap: 0.625rem;
       }
 
       .pill {
-        background: #f1f4f9;
-        padding: 0.5rem 1.2rem;
-        border-radius: 40px;
+        padding: 0.5rem 1rem;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        font-size: 0.875rem;
         font-weight: 500;
+        color: var(--text-on-dark);
+        transition: background var(--transition);
       }
 
-      footer {
-        border-top: 1px solid #e2e8f0;
-        margin-top: 5rem;
-        padding: 2rem 0 2.5rem;
-        text-align: center;
-        color: #64748b;
+      .pill:hover {
+        background: rgba(255, 255, 255, 0.12);
       }
 
-      /* privacy page additional */
-      .privacy-card {
+      /* Privacy CTA */
+      .privacy-banner {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 2rem 2.5rem;
+        background: var(--teal-soft);
+        border: 1px solid #99f6e4;
+        border-radius: var(--radius-lg);
+      }
+
+      .privacy-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        border-radius: var(--radius-md);
         background: white;
-        border-radius: 2rem;
-        padding: 2.5rem;
-        margin: 2rem 0 3rem;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+        color: var(--teal);
+        box-shadow: var(--shadow-sm);
       }
 
-      .privacy-card h2 {
-        margin-top: 1.8rem;
-        font-size: 1.6rem;
+      .privacy-icon svg {
+        width: 24px;
+        height: 24px;
       }
 
-      .privacy-card p,
-      .privacy-card li {
-        color: #334155;
+      .privacy-content h3 {
+        font-size: 1.0625rem;
+        font-weight: 600;
+        margin-bottom: 0.375rem;
+        color: #134e4a;
+      }
+
+      .privacy-content p {
+        font-size: 0.875rem;
+        color: #115e59;
+        line-height: 1.6;
+      }
+
+      .privacy-link {
+        margin-left: auto;
+        flex-shrink: 0;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #0f766e;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .privacy-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border);
+        padding: 3rem 0 2rem;
+        margin-top: 1rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .footer-brand p {
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        max-width: 20rem;
+        line-height: 1.6;
+      }
+
+      .footer-col h4 {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+      }
+
+      .footer-col a {
+        display: block;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        text-decoration: none;
+        margin-bottom: 0.625rem;
+        transition: color var(--transition);
+      }
+
+      .footer-col a:hover {
+        color: var(--text);
+      }
+
+      .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 1.5rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(100px);
+        z-index: 9999;
+        padding: 0.75rem 1.25rem;
+        background: var(--bg-dark);
+        color: var(--text-on-dark);
+        border-radius: var(--radius-sm);
+        font-size: 0.875rem;
+        font-weight: 500;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        opacity: 0;
+        transition:
+          transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+          opacity 0.3s ease;
+        pointer-events: none;
+      }
+
+      .toast.is-visible {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+      }
+
+      /* Mobile */
+      @media (max-width: 960px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+
+        .hero-visual {
+          order: -1;
+          max-width: 480px;
+          margin: 0 auto;
+          width: 100%;
+        }
+
+        .features-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .steps-grid {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .privacy-banner {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .privacy-link {
+          margin-left: 0;
+        }
       }
 
       @media (max-width: 768px) {
-        .container {
-          padding: 0 1.5rem;
-        }
-        .hero h1 {
-          font-size: 2.5rem;
-        }
-        .navbar {
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: var(--nav-height);
+          left: 0;
+          right: 0;
           flex-direction: column;
-          align-items: flex-start;
+          align-items: stretch;
+          gap: 0;
+          padding: 1rem 1.5rem 1.5rem;
+          background: rgba(250, 250, 250, 0.98);
+          backdrop-filter: blur(12px);
+          border-bottom: 1px solid var(--border);
         }
-        .hero p {
-          max-width: 100%;
+
+        .nav-links.is-open {
+          display: flex;
+        }
+
+        .nav-links a:not(.btn) {
+          padding: 0.75rem 0;
+          border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-actions {
+          flex-direction: column;
+          width: 100%;
+          margin-top: 0.75rem;
+        }
+
+        .nav-actions .btn {
+          width: 100%;
+        }
+
+        .menu-toggle {
+          display: flex;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          gap: 0.5rem;
+          text-align: center;
+        }
+
+        .hero {
+          padding: 2.5rem 0 3.5rem;
         }
       }
     </style>
   </head>
   <body>
-    <div class="bg-glow"></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <!-- ==================== LANDING PAGE (index.html) ==================== -->
-    <main id="landing-page">
+    <header class="site-header" id="site-header">
       <div class="container">
-        <nav class="navbar">
-          <div class="logo">
-            <i class="fas fa-eye-dropper"></i>
-            <span>Chromascope</span>
-          </div>
-          <div class="nav-links">
+        <nav class="navbar" aria-label="Main navigation">
+          <a href="#" class="logo">
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m2 22 1-1h3l9-9"/>
+                <path d="M22 2 11 13"/>
+                <path d="m16 6 4 4"/>
+                <path d="M8.5 15.5 13 20"/>
+              </svg>
+            </span>
+            Chromascope
+          </a>
+
+          <div class="nav-links" id="nav-links">
             <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
             <a href="#why">Why Chromascope</a>
             <a href="privacy.html">Privacy</a>
-            <a href="#" class="btn-outline" id="nav-demo-btn"
-              ><i class="fas fa-magic"></i> Try demo</a
-            >
+            <div class="nav-actions">
+              <a href="#" class="btn btn-ghost" id="nav-demo-btn">Try demo</a>
+              <button class="btn btn-primary" id="nav-cta-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/>
+                  <circle cx="12" cy="12" r="4"/>
+                </svg>
+                Add to Chrome
+              </button>
+            </div>
           </div>
+
+          <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="6" y2="6"/>
+              <line x1="4" x2="20" y1="12" y2="12"/>
+              <line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+          </button>
         </nav>
-
-        <section class="hero">
-          <div class="hero-content">
-            <div class="hero-badge">
-              ✨ Chrome Extension · Smart Color Picker
-            </div>
-            <h1>Pick, copy & explore colors from any webpage — instantly</h1>
-            <p>
-              Chromascope is a lightweight but powerful color picker for
-              developers, designers, and creators. Capture any pixel, generate
-              harmonies, and speed up your workflow.
-            </p>
-            <div class="hero-actions">
-              <button class="btn-primary" id="hero-cta">
-                <i class="fab fa-chrome"></i> Add to Chrome — Free
-              </button>
-              <button class="btn-secondary" id="learn-more-btn">
-                <i class="fas fa-chevron-circle-down"></i> See features
-              </button>
-            </div>
-          </div>
-          <div class="hero-visual">
-            <div class="color-demo">
-              <div class="demo-palette" id="demoPalette">
-                <div class="demo-swatch" style="background: #5b21b6"></div>
-                <div class="demo-swatch" style="background: #0f766e"></div>
-                <div class="demo-swatch" style="background: #f59e0b"></div>
-                <div class="demo-swatch" style="background: #dc2626"></div>
-              </div>
-              <div class="code-row">
-                <span id="demoHexValue">#5B21B6</span>
-                <i
-                  class="fas fa-copy"
-                  style="cursor: pointer; opacity: 0.7"
-                  id="copyDemoHex"
-                ></i>
-              </div>
-              <div class="code-row">
-                <span>RGB(91, 33, 182)</span>
-                <i
-                  class="fas fa-copy"
-                  style="cursor: pointer; opacity: 0.7"
-                  id="copyDemoRgb"
-                ></i>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div id="features"></div>
-        <h2 class="section-title">✨ Powerful features, zero distraction</h2>
-        <p class="section-sub">
-          Everything you need to pick, manage, and create color palettes inside
-          your browser.
-        </p>
-
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon"><i class="fas fa-mouse-pointer"></i></div>
-            <h3>Pick Colors Anywhere</h3>
-            <p>
-              Eyedropper that grabs colors from images, gradients, or any web
-              element with surgical precision.
-            </p>
-            <div class="badge-list">
-              <span class="badge">Any tab</span
-              ><span class="badge">Zoom precision</span>
-            </div>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon"><i class="fas fa-keyboard"></i></div>
-            <h3>Custom Shortcuts</h3>
-            <p>
-              Assign hotkeys for instant color pick, copy active color, and
-              speed up repetitive tasks.
-            </p>
-            <div class="badge-list">
-              <span class="badge">Configurable</span
-              ><span class="badge">Boost workflow</span>
-            </div>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon"><i class="fas fa-copy"></i></div>
-            <h3>One-Click Copy</h3>
-            <p>
-              Copy HEX, RGB, or HSL values. No extra clicks, no friction — just
-              copy & paste.
-            </p>
-            <div class="badge-list">
-              <span class="badge">HEX</span><span class="badge">RGB</span
-              ><span class="badge">HSL</span>
-            </div>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon"><i class="fas fa-palette"></i></div>
-            <h3>Color Variations</h3>
-            <p>
-              Generate shades, tints, harmonies, and curated palettes based on
-              your picked color.
-            </p>
-            <div class="badge-list">
-              <span class="badge">Analogous</span
-              ><span class="badge">Complementary</span>
-            </div>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon"><i class="fas fa-history"></i></div>
-            <h3>Recent Color History</h3>
-            <p>
-              Never lose a picked color — autosaved history lets you revisit any
-              previous selection.
-            </p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
-            <h3>Fast & Lightweight</h3>
-            <p>
-              Built with performance in mind, minimal memory footprint, clean UI
-              that stays out of your way.
-            </p>
-          </div>
-        </div>
-
-        <div id="why"></div>
-        <div class="perfect-for">
-          <h2 class="section-title" style="text-align: left; font-size: 1.8rem">
-            🚀 Why choose Chromascope?
-          </h2>
-          <p style="margin-top: 0.5rem">
-            Unlike basic color pickers, Chromascope helps you capture, explore
-            shades, and build consistent brand designs — all from your browser.
-            Privacy first, all processing happens locally.
-          </p>
-          <div class="pill-group">
-            <span class="pill">Web Developers</span
-            ><span class="pill">UI/UX Designers</span
-            ><span class="pill">Graphic Designers</span>
-            <span class="pill">Digital Marketers</span
-            ><span class="pill">Content creators</span
-            ><span class="pill">Students & learners</span>
-          </div>
-        </div>
-
-        <div
-          style="
-            background: linear-gradient(120deg, #f0f9ff, #faf5ff);
-            border-radius: 2rem;
-            padding: 2rem;
-            text-align: center;
-            margin: 2rem 0;
-          "
-        >
-          <i
-            class="fas fa-shield-alt"
-            style="font-size: 2rem; color: #2dd4bf"
-          ></i>
-          <h3 style="margin: 0.5rem 0">
-            🔒 Privacy First. Zero data collection.
-          </h3>
-          <p>
-            No tracking, no external analytics. All color picking & processing
-            happens locally in your browser. Your colors stay yours.
-          </p>
-          <a
-            href="privacy.html"
-            style="margin-top: 1rem; display: inline-block; font-weight: 500"
-            >Read full privacy →</a
-          >
-        </div>
       </div>
+    </header>
 
-      <footer>
+    <main id="main-content">
+      <section class="hero">
         <div class="container">
-          <div
-            class="logo"
-            style="justify-content: center; margin-bottom: 1rem"
-          >
-            <i class="fas fa-eye-dropper"></i> Chromascope
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="hero-badge">
+                <span class="hero-badge-dot" aria-hidden="true"></span>
+                Chrome Extension · Color Picker
+              </div>
+              <h1>
+                Pick, copy &amp; explore colors from <span class="highlight">any webpage</span>
+              </h1>
+              <p class="hero-lead">
+                A lightweight color picker built for developers and designers.
+                Capture any pixel, generate harmonies, and copy values in one click.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary btn-lg" id="hero-cta">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <circle cx="12" cy="12" r="4"/>
+                  </svg>
+                  Add to Chrome — Free
+                </button>
+                <button class="btn btn-secondary btn-lg" id="learn-more-btn">
+                  View features
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="hero-trust">
+                <span class="trust-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                  </svg>
+                  Privacy first
+                </span>
+                <span class="trust-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+                  </svg>
+                  Local processing
+                </span>
+                <span class="trust-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+                  </svg>
+                  Lightweight
+                </span>
+              </div>
+            </div>
+
+            <div class="hero-visual" id="hero-visual" title="Double-click for a random color">
+              <div class="browser-frame">
+                <div class="browser-chrome">
+                  <div class="browser-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="browser-url">chromascope.app</div>
+                </div>
+                <div class="color-demo">
+                  <div class="demo-header">
+                    <span class="demo-title">Color Picker</span>
+                    <span class="demo-hint">Click swatch · Double-click for random</span>
+                  </div>
+                  <div class="demo-palette" id="demoPalette">
+                    <div class="demo-swatch is-active" style="background: #7c3aed" data-color="#7c3aed" role="button" tabindex="0" aria-label="Select purple"></div>
+                    <div class="demo-swatch" style="background: #0d9488" data-color="#0d9488" role="button" tabindex="0" aria-label="Select teal"></div>
+                    <div class="demo-swatch" style="background: #ea580c" data-color="#ea580c" role="button" tabindex="0" aria-label="Select orange"></div>
+                    <div class="demo-swatch" style="background: #dc2626" data-color="#dc2626" role="button" tabindex="0" aria-label="Select red"></div>
+                  </div>
+                  <div class="code-rows">
+                    <div class="code-row">
+                      <span class="code-label">HEX</span>
+                      <span class="code-value" id="demoHexValue">#7C3AED</span>
+                      <button class="copy-btn" id="copyDemoHex" aria-label="Copy HEX value">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="code-row">
+                      <span class="code-label">RGB</span>
+                      <span class="code-value" id="demoRgbValue">rgb(124, 58, 237)</span>
+                      <button class="copy-btn" id="copyDemoRgb" aria-label="Copy RGB value">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <p>
-            Smart Color Picker & Palette Generator — available for Chrome &
-            Chromium browsers
-          </p>
-          <p style="margin-top: 1rem; font-size: 0.85rem">
-            © 2025 Chromascope. Designed for creators.
-          </p>
         </div>
-      </footer>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label">Features</span>
+            <h2 class="section-title">Everything you need to work with color</h2>
+            <p class="section-sub">
+              Pick, manage, and create palettes without leaving your browser.
+              Built for speed, precision, and zero friction.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>
+                  <path d="m13 13 6 6"/>
+                </svg>
+              </div>
+              <h3>Pick Colors Anywhere</h3>
+              <p>Eyedropper that grabs colors from images, gradients, or any web element with pixel-level precision.</p>
+              <div class="badge-list">
+                <span class="badge">Any tab</span>
+                <span class="badge">Zoom precision</span>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="12" x="3" y="4" rx="2"/>
+                  <path d="M7 8h10"/>
+                  <path d="M7 12h6"/>
+                </svg>
+              </div>
+              <h3>Custom Shortcuts</h3>
+              <p>Assign hotkeys for instant color pick and copy. Speed up repetitive tasks in your daily workflow.</p>
+              <div class="badge-list">
+                <span class="badge">Configurable</span>
+                <span class="badge">Boost workflow</span>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+              </div>
+              <h3>One-Click Copy</h3>
+              <p>Copy HEX, RGB, or HSL values instantly. No extra clicks — just copy and paste into your tools.</p>
+              <div class="badge-list">
+                <span class="badge">HEX</span>
+                <span class="badge">RGB</span>
+                <span class="badge">HSL</span>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+                  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+                  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+                  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+                  <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+                </svg>
+              </div>
+              <h3>Color Variations</h3>
+              <p>Generate shades, tints, harmonies, and curated palettes based on your picked color.</p>
+              <div class="badge-list">
+                <span class="badge">Analogous</span>
+                <span class="badge">Complementary</span>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                  <path d="M3 3v5h5"/>
+                  <path d="M12 7v5l4 2"/>
+                </svg>
+              </div>
+              <h3>Recent Color History</h3>
+              <p>Never lose a picked color. Autosaved history lets you revisit any previous selection.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+              </div>
+              <h3>Fast &amp; Lightweight</h3>
+              <p>Minimal memory footprint with a clean UI that stays out of your way while you work.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section steps-section" id="how-it-works">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label">How it works</span>
+            <h2 class="section-title">Three steps to better color workflows</h2>
+            <p class="section-sub">Install once, pick anywhere, copy instantly.</p>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step">
+              <div class="step-number" aria-hidden="true">1</div>
+              <h3>Install the extension</h3>
+              <p>Add Chromascope to Chrome in one click. No account required, completely free.</p>
+            </div>
+            <div class="step">
+              <div class="step-number" aria-hidden="true">2</div>
+              <h3>Pick any color</h3>
+              <p>Activate the eyedropper on any webpage and capture colors from pixels, gradients, or UI elements.</p>
+            </div>
+            <div class="step">
+              <div class="step-number" aria-hidden="true">3</div>
+              <h3>Copy and create</h3>
+              <p>Copy values in your preferred format or explore harmonies and palette variations.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="why">
+        <div class="container">
+          <div class="audience-card">
+            <div class="section-header">
+              <span class="section-label">Why Chromascope</span>
+              <h2 class="section-title">Built for creators who care about color</h2>
+              <p class="section-sub">
+                Unlike basic pickers, Chromascope helps you capture, explore shades,
+                and build consistent designs — all from your browser, with privacy built in.
+              </p>
+            </div>
+            <div class="pill-group">
+              <span class="pill">Web Developers</span>
+              <span class="pill">UI/UX Designers</span>
+              <span class="pill">Graphic Designers</span>
+              <span class="pill">Digital Marketers</span>
+              <span class="pill">Content Creators</span>
+              <span class="pill">Students</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="privacy-banner">
+            <div class="privacy-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+              </svg>
+            </div>
+            <div class="privacy-content">
+              <h3>Privacy first. Zero data collection.</h3>
+              <p>No tracking, no external analytics. All color picking happens locally in your browser.</p>
+            </div>
+            <a href="privacy.html" class="privacy-link">Read privacy policy →</a>
+          </div>
+        </div>
+      </section>
     </main>
 
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="logo">
+              <span class="logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m2 22 1-1h3l9-9"/>
+                  <path d="M22 2 11 13"/>
+                  <path d="m16 6 4 4"/>
+                  <path d="M8.5 15.5 13 20"/>
+                </svg>
+              </span>
+              Chromascope
+            </a>
+            <p>Smart color picker and palette generator for Chrome and Chromium browsers.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#" id="footer-cta">Add to Chrome</a>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="privacy.html">Privacy Policy</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Chromascope. All rights reserved.</span>
+          <span>Designed for creators.</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script>
-      // Interactive demo: dynamic color from random? + copy demo actions
       const swatches = document.querySelectorAll(".demo-swatch");
       const demoHexSpan = document.getElementById("demoHexValue");
+      const demoRgbSpan = document.getElementById("demoRgbValue");
       const copyDemoHexBtn = document.getElementById("copyDemoHex");
       const copyDemoRgbBtn = document.getElementById("copyDemoRgb");
-      let currentDemoColor = "#5B21B6";
-
-      function updateDemoFromColor(colorHex) {
-        currentDemoColor = colorHex;
-        demoHexSpan.innerText = colorHex.toUpperCase();
-        const rgb = hexToRgb(colorHex);
-        const rgbText = `RGB(${rgb.r}, ${rgb.g}, ${rgb.b})`;
-        const rgbRowSpan = document.querySelector(
-          ".code-row:nth-child(3) span",
-        );
-        if (rgbRowSpan) rgbRowSpan.innerText = rgbText;
-      }
+      const toastEl = document.getElementById("toast");
+      let currentDemoColor = "#7C3AED";
+      let toastTimeout;
 
       function hexToRgb(hex) {
         let h = hex.slice(1);
-        if (h.length === 3)
-          h = h
-            .split("")
-            .map((c) => c + c)
-            .join("");
+        if (h.length === 3) {
+          h = h.split("").map((c) => c + c).join("");
+        }
         const bigint = parseInt(h, 16);
         return {
           r: (bigint >> 16) & 255,
@@ -650,13 +1370,38 @@
         return `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
       }
 
-      // attach copy events for demo
+      function setActiveSwatch(activeSwatch) {
+        swatches.forEach((sw) => sw.classList.remove("is-active"));
+        if (activeSwatch) activeSwatch.classList.add("is-active");
+      }
+
+      function updateDemoFromColor(colorHex, activeSwatch) {
+        currentDemoColor = colorHex.toUpperCase();
+        demoHexSpan.textContent = currentDemoColor;
+        demoRgbSpan.textContent = getRgbString(colorHex);
+        setActiveSwatch(activeSwatch);
+      }
+
+      function showToast(msg) {
+        clearTimeout(toastTimeout);
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-visible");
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.remove("is-visible");
+        }, 2500);
+      }
+
+      function handleCtaClick() {
+        showToast("Extension link (demo) — Chromascope is available on Chrome Web Store");
+      }
+
       if (copyDemoHexBtn) {
         copyDemoHexBtn.addEventListener("click", () => {
           navigator.clipboard.writeText(currentDemoColor);
-          showToast("Copied HEX: " + currentDemoColor);
+          showToast("Copied " + currentDemoColor);
         });
       }
+
       if (copyDemoRgbBtn) {
         copyDemoRgbBtn.addEventListener("click", () => {
           const rgbStr = getRgbString(currentDemoColor);
@@ -665,108 +1410,83 @@
         });
       }
 
-      // click on swatches to change demo color
-      if (swatches.length) {
-        swatches.forEach((sw) => {
-          sw.addEventListener("click", () => {
-            const bgColor = window.getComputedStyle(sw).backgroundColor;
-            const hex = rgbToHex(bgColor);
-            if (hex) updateDemoFromColor(hex);
-            else if (sw.style.background)
-              updateDemoFromColor(rgbStringToHex(sw.style.background));
-          });
+      swatches.forEach((sw) => {
+        const selectSwatch = () => {
+          const color = sw.dataset.color || sw.style.background;
+          if (color) updateDemoFromColor(color.startsWith("#") ? color : "#7C3AED", sw);
+        };
+        sw.addEventListener("click", selectSwatch);
+        sw.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectSwatch();
+          }
         });
-      }
+      });
 
-      function rgbToHex(rgbStr) {
-        const match = rgbStr.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
-        if (match) {
-          const r = parseInt(match[1]),
-            g = parseInt(match[2]),
-            b = parseInt(match[3]);
-          return (
-            "#" +
-            ((1 << 24) + (r << 16) + (g << 8) + b)
-              .toString(16)
-              .slice(1)
-              .toUpperCase()
-          );
-        }
-        return null;
-      }
-      function rgbStringToHex(bgVal) {
-        // fallback for inline style simple
-        return "#5B21B6";
-      }
-
-      function showToast(msg) {
-        let toast = document.createElement("div");
-        toast.innerText = msg;
-        toast.style.position = "fixed";
-        toast.style.bottom = "20px";
-        toast.style.left = "50%";
-        toast.style.transform = "translateX(-50%)";
-        toast.style.backgroundColor = "#1e293b";
-        toast.style.color = "white";
-        toast.style.padding = "10px 20px";
-        toast.style.borderRadius = "40px";
-        toast.style.fontSize = "0.9rem";
-        toast.style.zIndex = "9999";
-        toast.style.fontWeight = "500";
-        toast.style.backdropFilter = "blur(8px)";
-        toast.style.boxShadow = "0 8px 20px rgba(0,0,0,0.2)";
-        document.body.appendChild(toast);
-        setTimeout(() => toast.remove(), 2000);
-      }
-
-      // CTA buttons simulate extension store (demo)
-      const heroCta = document.getElementById("hero-cta");
-      const navDemo = document.getElementById("nav-demo-btn");
-      const learnBtn = document.getElementById("learn-more-btn");
-      if (heroCta)
-        heroCta.addEventListener("click", () => {
-          showToast(
-            "🚀 Extension link (demo) — Chromascope is available on Chrome Web Store (simulated)",
-          );
-        });
-      if (navDemo)
-        navDemo.addEventListener("click", (e) => {
-          e.preventDefault();
-          showToast(
-            "🎨 Open Chromascope picker demo — right click to inspect extension UI (concept)",
-          );
-        });
-      if (learnBtn)
-        learnBtn.addEventListener("click", () => {
-          document
-            .getElementById("features")
-            ?.scrollIntoView({ behavior: "smooth" });
-        });
-
-      // additional dynamic color for first swatch toggle? just nice interactive vibe: random harmony click on visual maybe
-      const demoContainer = document.querySelector(".hero-visual");
-      if (demoContainer) {
-        demoContainer.addEventListener("dblclick", () => {
+      const heroVisual = document.getElementById("hero-visual");
+      if (heroVisual) {
+        heroVisual.addEventListener("dblclick", () => {
           const randomColor =
             "#" +
             Math.floor(Math.random() * 16777215)
               .toString(16)
               .padStart(6, "0");
-          updateDemoFromColor(randomColor);
-          const firstSwatch = document.querySelector(".demo-swatch");
-          if (firstSwatch) firstSwatch.style.backgroundColor = randomColor;
-          showToast("✨ Random color generated: " + randomColor);
+          const firstSwatch = swatches[0];
+          if (firstSwatch) {
+            firstSwatch.style.background = randomColor;
+            firstSwatch.dataset.color = randomColor;
+          }
+          updateDemoFromColor(randomColor, firstSwatch);
+          showToast("Random color: " + randomColor.toUpperCase());
         });
       }
-      // set initial RGB row text
-      (function initDemo() {
-        const initHex = "#5B21B6";
-        updateDemoFromColor(initHex);
-        const rgbRowSpan = document.querySelector(
-          ".code-row:nth-child(3) span",
-        );
-        if (rgbRowSpan) rgbRowSpan.innerText = "RGB(91, 33, 182)";
-      })();
+
+      ["hero-cta", "nav-cta-btn", "footer-cta"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", (e) => {
+          e.preventDefault();
+          handleCtaClick();
+        });
+      });
+
+      const navDemo = document.getElementById("nav-demo-btn");
+      if (navDemo) {
+        navDemo.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast("Try the color picker demo above — click a swatch or double-click for random");
+        });
+      }
+
+      const learnBtn = document.getElementById("learn-more-btn");
+      if (learnBtn) {
+        learnBtn.addEventListener("click", () => {
+          document.getElementById("features")?.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+
+      const siteHeader = document.getElementById("site-header");
+      window.addEventListener("scroll", () => {
+        siteHeader?.classList.toggle("is-scrolled", window.scrollY > 8);
+      }, { passive: true });
+
+      const menuToggle = document.getElementById("menu-toggle");
+      const navLinks = document.getElementById("nav-links");
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = navLinks.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navLinks.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      updateDemoFromColor("#7C3AED", swatches[0]);
     </script>
   </body>
 </html>
